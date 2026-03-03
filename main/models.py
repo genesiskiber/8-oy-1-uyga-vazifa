@@ -1,8 +1,5 @@
 from django.db import models
 
-from django.db import models
-
-
 class Car(models.Model):
     name = models.CharField(max_length=100,verbose_name="Car name")
     brand = models.CharField(max_length=100,verbose_name="Car brand")
