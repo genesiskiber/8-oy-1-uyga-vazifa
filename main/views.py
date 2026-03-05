@@ -1,25 +1,25 @@
-from rest_framework import generics
+from rest_framework.viewsets import ModelViewSet
+from rest_framework.filters import SearchFilter, OrderingFilter
+
 from .models import Car, Owner
 from .serializers import CarSerializer, OwnerSerializer
-from .permissions import IsAuthenticatedOrReadOnly, IsStaffOrReadOnly
 
-class CarListCreateView(generics.ListCreateAPIView):
-    queryset = Car.objects.all().order_by("-id")
-    serializer_class = CarSerializer
-    permission_classes = [IsAuthenticatedOrReadOnly]  
 
-class CarRetrieveUpdateDestroyView(generics.RetrieveUpdateDestroyAPIView):
+class CarViewSet(ModelViewSet):
     queryset = Car.objects.all()
     serializer_class = CarSerializer
-    permission_classes = [IsStaffOrReadOnly]           
 
-class OwnerListCreateView(generics.ListCreateAPIView):
-    queryset = Owner.objects.select_related("car").all().order_by("-id")
+    filter_backends = [SearchFilter, OrderingFilter]
+    search_fields = ['name', 'brand', 'color']      
+    ordering_fields = ['year', 'price', 'mileage'] 
+    ordering = ['-id']                              
+
+
+class OwnerViewSet(ModelViewSet):
+    queryset = Owner.objects.all()
     serializer_class = OwnerSerializer
-    permission_classes = [IsAuthenticatedOrReadOnly]
 
-
-class OwnerRetrieveUpdateDestroyView(generics.RetrieveUpdateDestroyAPIView):
-    queryset = Owner.objects.select_related("car").all()
-    serializer_class = OwnerSerializer
-    permission_classes = [IsStaffOrReadOnly]
+    filter_backends = [SearchFilter, OrderingFilter]
+    search_fields = ['full_name', 'phone', 'passport', 'address', 'car__name', 'car__brand']
+    ordering_fields = ['created_at', 'full_name']
+    ordering = ['-created_at']

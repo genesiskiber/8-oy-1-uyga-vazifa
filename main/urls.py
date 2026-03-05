@@ -1,12 +1,13 @@
-from django.urls import path
-from .views import (
-    CarListCreateView, CarRetrieveUpdateDestroyView,
-    OwnerListCreateView, OwnerRetrieveUpdateDestroyView,
-)
+from django.contrib import admin
+from django.urls import path, include
+from rest_framework.authtoken.views import obtain_auth_token
 
 urlpatterns = [
-    path("cars/", CarListCreateView.as_view(), name="car_list_create"),
-    path("cars/<int:pk>/", CarRetrieveUpdateDestroyView.as_view(), name="car_detail"),
-    path("owners/", OwnerListCreateView.as_view(), name="owner_list_create"),
-    path("owners/<int:pk>/", OwnerRetrieveUpdateDestroyView.as_view(), name="owner_detail"),
+    path("admin/", admin.site.urls),
+
+   
+    path("api/v1/auth/token/", obtain_auth_token),
+
+    
+    path("api/v1/", include("main.urls")),
 ]
