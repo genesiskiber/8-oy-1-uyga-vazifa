@@ -1,13 +1,11 @@
-from django.contrib import admin
 from django.urls import path, include
-from rest_framework.authtoken.views import obtain_auth_token
+from rest_framework.routers import DefaultRouter
+from .views import CarViewSet, OwnerViewSet
+
+router = DefaultRouter()
+router.register("cars", CarViewSet, basename="cars")
+router.register("owners", OwnerViewSet, basename="owners")
 
 urlpatterns = [
-    path("admin/", admin.site.urls),
-
-   
-    path("api/v1/auth/token/", obtain_auth_token),
-
-    
-    path("api/v1/", include("main.urls")),
+    path("", include(router.urls)),
 ]
